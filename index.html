@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marginalia: AI annotator</title>
+  <meta name="description" content="Paste a passage and get short margin notes that connect concrete details to abstract ideas.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Marginalia</h1>
+    <p>Paste a passage. Get short margin notes that connect concrete details to abstract ideas.</p>
+  </header>
+
+  <main>
+    <details class="key" id="keybox" open>
+      <summary>Groq API key</summary>
+      <p>This site runs entirely in your browser. Paste your own free Groq API key to use it. The key is sent only to api.groq.com and never to this site. Get one at <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>.</p>
+      <div class="fields">
+        <div>
+          <label for="apikey">Groq API key</label>
+          <input id="apikey" type="password" autocomplete="off" placeholder="gsk_...">
+        </div>
+        <div>
+          <label for="model">Model</label>
+          <input id="model" type="text" list="models" value="openai/gpt-oss-120b">
+          <datalist id="models"></datalist>
+        </div>
+      </div>
+      <label class="remember"><input id="remember" type="checkbox"> Remember my key on this device</label>
+    </details>
+
+    <section class="input" aria-label="Passage">
+      <label for="input">Passage</label>
+      <textarea id="input" rows="9" placeholder="Paste a page or a few paragraphs from your book here."></textarea>
+      <div class="row">
+        <button id="go" type="button">Annotate</button>
+        <span id="status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section id="out" class="out" hidden aria-label="Annotated passage">
+      <div class="legend">
+        <span class="chip plot">Character + Plot</span>
+        <span class="chip choice">Authorial Choice</span>
+        <span class="chip theme">Theme</span>
+        <button id="copy" type="button" class="ghost">Copy notes</button>
+      </div>
+
+      <div class="workspace">
+        <article id="page" class="page" aria-label="Your text with underlined passages"></article>
+        <aside id="notes" class="notes" aria-label="Margin notes"></aside>
+      </div>
+
+      <div id="endwrap" class="endnote" hidden>
+        <h2>End note</h2>
+        <p id="endnote"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="prompt.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
